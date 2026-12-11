@@ -1,0 +1,36 @@
+name: Crear previsualizaciones de vídeo
+on:
+  push:
+    branches: [main]
+    paths: ["_previews/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: drive-fetch
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Preparar rama drive-cache
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          git config user.name "entregas-bot"
+          git config user.email "entregas-bot@users.noreply.github.com"
+          git fetch --depth 1 origin drive-cache
+          git worktree add cache origin/drive-cache
+          cd cache && git checkout -B drive-cache
+      - name: Crear clips
+        run: |
+          changed=$(git diff --name-only HEAD~1 HEAD -- '_previews/*.json' || true)
+          [ -z "$changed" ] && changed=$(ls _previews/*.json)
+          for jf in $changed; do [ -f "$jf" ] && python3 scripts/drive_previews.py "$jf" cache; done
+      - name: Subir a drive-cache
+        run: |
+          cd cache
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "Previsualizaciones de vídeo"
+          git push origin drive-cache

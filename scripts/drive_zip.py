@@ -51,13 +51,47 @@ for f in files:
 if fails:
     sys.exit("FALLARON: " + ", ".join(fails))
 name = job.get("name", job["slug"]).replace(" ", "-")
-zpath = out / f"{name}.zip"
-with zipfile.ZipFile(zpath, "w", zipfile.ZIP_STORED, allowZip64=True) as z:
-    for p in sorted(work.rglob("*")):
-        if p.is_file():
-            z.write(p, f"{name}/{p.relative_to(work)}")
-size = zpath.stat().st_size
-print("zip", zpath, size)
-if size > 2_000_000_000:
-    sys.exit("ZIP de más de 2 GB: GitHub no lo admite como archivo de release")
-(out / "release.env").write_text(f"SLUG={job['slug']}\nZIP={zpath}\nSIZE={size}\nCOUNT={len(files)}\n")
+LIMIT = 1_900_000_000  # GitHub: máx. 2 GB por archivo de release
+allf = [p for p in sorted(work.rglob("*")) if p.is_file()]
+total = sum(p.stat().st_size for p in allf)
+
+def tag(folder):
+    u = folder.upper()
+    if not folder: return ""
+    if "VIDEO" in u or "VÍDEO" in u or "FILM" in u: return "VIDEOS"
+    if "FOTO" in u or "PHOTO" in u: return "FOTOS"
+    return "".join(c if c.isalnum() else "-" for c in folder).strip("-").upper()
+
+if total <= LIMIT:
+    parts = [(name, allf)]
+else:
+    # Demasiado grande para un solo ZIP: uno por subcarpeta y, si hace falta, en partes iguales.
+    groups = {}
+    for p in allf:
+        top = p.relative_to(work).parts[0] if len(p.relative_to(work).parts) > 1 else ""
+        groups.setdefault(top, []).append(p)
+    parts = []
+    for top, fl in groups.items():
+        base = f"{name}_{tag(top)}" if tag(top) else name
+        size = sum(p.stat().st_size for p in fl)
+        n = -(-size // LIMIT)
+        if n == 1:
+            parts.append((base, fl)); continue
+        target, chunk, acc, k = size / n, [], 0, 1
+        for p in fl:
+            if chunk and acc + p.stat().st_size > target * 1.03 and k < n:
+                parts.append((f"{base}_{k}", chunk)); chunk, acc, k = [], 0, k + 1
+            chunk.append(p); acc += p.stat().st_size
+        parts.append((f"{base}_{k}", chunk))
+zips = []
+for zname, fl in parts:
+    zpath = out / f"{zname}.zip"
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_STORED, allowZip64=True) as z:
+        for p in fl:
+            z.write(p, f"{zname}/{p.relative_to(work)}")
+    size = zpath.stat().st_size
+    print("zip", zpath, size, len(fl), "archivos")
+    if size > 2_000_000_000:
+        sys.exit("ZIP de más de 2 GB: GitHub no lo admite como archivo de release")
+    zips.append(str(zpath))
+(out / "release.env").write_text(f"SLUG={job['slug']}\nZIPS=\"{' '.join(zips)}\"\nSIZE={total}\nCOUNT={len(files)}\n")

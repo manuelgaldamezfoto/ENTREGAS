@@ -27,6 +27,9 @@ jobs:
             . out/release.env
             tag="entrega-$SLUG"
             gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Entrega $SLUG" --notes "Archivo de descarga directa para la entrega $SLUG."
-            gh release upload "$tag" "$ZIP" --clobber
-            echo "$tag $(basename $ZIP) $SIZE bytes, $COUNT archivos"
+            for ZIP in $ZIPS; do
+              gh release upload "$tag" "$ZIP" --clobber
+              echo "$tag $(basename $ZIP) $(stat -c %s $ZIP) bytes"
+            done
+            echo "$tag total $SIZE bytes, $COUNT archivos"
           done
