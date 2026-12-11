@@ -1,0 +1,562 @@
+{
+  "demo": false,
+  "lang": "en",
+  "code": "PLVA",
+  "client": "Playa Viva",
+  "sub": {
+    "es": "Fotografía y video · Juluchuca, Guerrero",
+    "en": "Photography & video · Juluchuca, Guerrero"
+  },
+  "shootDate": {
+    "es": "2026",
+    "en": "2026"
+  },
+  "deliveredDate": {
+    "es": "Diciembre 2026",
+    "en": "December 2026"
+  },
+  "location": "Juluchuca, Guerrero",
+  "availableUntil": null,
+  "heroVideo": null,
+  "heroImage": "portada.jpg",
+  "note": {
+    "es": "Kerry, David, gracias por recibirme en Playa Viva. Quería mostrar el lugar como se siente estar ahí: el oficio de cada cabaña, el mar a unos pasos y el ritmo lento del día, del yoga en la plataforma a la cena en la mesa larga. Aquí están los videos, una selección de 50 fotos y, abajo, todos los archivos en alta para descargar.",
+    "en": "Kerry, David, thank you for having me at Playa Viva. I wanted to show the place the way it feels to be there: the craft in every cabin, the ocean a few steps away and the slow rhythm of the day, from yoga on the deck to dinner at the long table. Here are the videos, a selection of 50 photos and, below, every file in full resolution to download."
+  },
+  "deliverables": {
+    "es": [
+      [
+        "121",
+        "Fotografías",
+        "Editadas, en alta resolución y sin marca de agua"
+      ],
+      [
+        "1",
+        "Video web",
+        "Habitaciones · horizontal 16:9 · 0:49"
+      ],
+      [
+        "1",
+        "Video experiencia",
+        "Horizontal 16:9 · 0:29"
+      ],
+      [
+        "3",
+        "Reels",
+        "Verticales 9:16, listos para Instagram"
+      ]
+    ],
+    "en": [
+      [
+        "121",
+        "Photographs",
+        "Edited, full resolution, no watermark"
+      ],
+      [
+        "1",
+        "Web video",
+        "Rooms · horizontal 16:9 · 0:49"
+      ],
+      [
+        "1",
+        "Experience video",
+        "Horizontal 16:9 · 0:29"
+      ],
+      [
+        "3",
+        "Reels",
+        "Vertical 9:16, ready for Instagram"
+      ]
+    ]
+  },
+  "videos": [
+    {
+      "title": {
+        "es": "Video web · habitaciones",
+        "en": "Web video · rooms"
+      },
+      "format": "16:9",
+      "length": "0:49",
+      "poster": "v-web.jpg",
+      "preview": "v-web.mp4",
+      "drive": "https://drive.google.com/file/d/1na8fJSvVY5jRWXyyeIK7Gzij13xtsRsc/view"
+    },
+    {
+      "title": {
+        "es": "Video experiencia",
+        "en": "Experience video"
+      },
+      "format": "16:9",
+      "length": "0:29",
+      "poster": "v-exp-h.jpg",
+      "preview": "v-exp-h.mp4",
+      "drive": "https://drive.google.com/file/d/1LjLBDxInjieNciiPGu6RpXpj053Ri2Nf/view"
+    },
+    {
+      "title": {
+        "es": "Reel 1",
+        "en": "Reel 1"
+      },
+      "format": "9:16",
+      "length": "0:05",
+      "poster": "v-reel-1.jpg",
+      "preview": "v-reel-1.mp4",
+      "drive": "https://drive.google.com/file/d/1SZ4rj9AlObK1jjeqHvZ8VRWpRLUHmkxc/view"
+    },
+    {
+      "title": {
+        "es": "Reel 2",
+        "en": "Reel 2"
+      },
+      "format": "9:16",
+      "length": "0:29",
+      "poster": "v-exp-v.jpg",
+      "preview": "v-exp-v.mp4",
+      "drive": "https://drive.google.com/file/d/1fJzuOKSiwDOnghXashwKPYAfNo2R8Oyo/view"
+    },
+    {
+      "title": {
+        "es": "Reel 3",
+        "en": "Reel 3"
+      },
+      "format": "9:16",
+      "length": "0:17",
+      "poster": "v-reel-2.jpg",
+      "preview": "v-reel-2.mp4",
+      "drive": "https://drive.google.com/file/d/1Ru7KbtLRlZVVtcyucoOEwy81jkT9Fpov/view"
+    }
+  ],
+  "photoTotal": 121,
+  "photos": [
+    {
+      "src": "01.jpg",
+      "label": {
+        "es": "La costa desde el aire",
+        "en": "Coastline from above"
+      }
+    },
+    {
+      "src": "02.jpg",
+      "label": {
+        "es": "La palapa principal",
+        "en": "The main palapa"
+      }
+    },
+    {
+      "src": "03.jpg",
+      "label": {
+        "es": "Cabañas junto a la playa",
+        "en": "Cabins by the beach"
+      }
+    },
+    {
+      "src": "04.jpg",
+      "label": {
+        "es": "Raya en la orilla",
+        "en": "Ray in the shallows"
+      },
+      "tall": true
+    },
+    {
+      "src": "05.jpg",
+      "label": {
+        "es": "Tortuga marina",
+        "en": "Sea turtle"
+      }
+    },
+    {
+      "src": "06.jpg",
+      "label": {
+        "es": "Atardecer sobre la alberca",
+        "en": "Sunset over the pool"
+      }
+    },
+    {
+      "src": "07.jpg",
+      "label": {
+        "es": "Cabaña en el jardín",
+        "en": "Cabin in the garden"
+      }
+    },
+    {
+      "src": "08.jpg",
+      "label": {
+        "es": "Cielo de noche",
+        "en": "Night sky"
+      }
+    },
+    {
+      "src": "09.jpg",
+      "label": {
+        "es": "Plataforma de yoga",
+        "en": "Yoga deck"
+      },
+      "tall": true
+    },
+    {
+      "src": "10.jpg",
+      "label": {
+        "es": "Savasana",
+        "en": "Savasana"
+      }
+    },
+    {
+      "src": "11.jpg",
+      "label": {
+        "es": "Práctica de yoga",
+        "en": "Yoga practice"
+      },
+      "tall": true
+    },
+    {
+      "src": "12.jpg",
+      "label": {
+        "es": "Masaje",
+        "en": "Massage"
+      },
+      "tall": true
+    },
+    {
+      "src": "13.jpg",
+      "label": {
+        "es": "Tratamiento en el spa",
+        "en": "Spa treatment"
+      },
+      "tall": true
+    },
+    {
+      "src": "14.jpg",
+      "label": {
+        "es": "Palapa del spa",
+        "en": "Spa palapa"
+      }
+    },
+    {
+      "src": "15.jpg",
+      "label": {
+        "es": "Olas bajo la palapa",
+        "en": "Waves through the thatch"
+      },
+      "tall": true
+    },
+    {
+      "src": "16.jpg",
+      "label": {
+        "es": "Puerta al jardín",
+        "en": "Doorway"
+      },
+      "tall": true
+    },
+    {
+      "src": "17.jpg",
+      "label": {
+        "es": "Vista desde la cabaña",
+        "en": "View from the cabin"
+      }
+    },
+    {
+      "src": "18.jpg",
+      "label": {
+        "es": "Palapa en la playa",
+        "en": "Beach palapa"
+      }
+    },
+    {
+      "src": "19.jpg",
+      "label": {
+        "es": "Comedor",
+        "en": "Dining room"
+      },
+      "tall": true
+    },
+    {
+      "src": "20.jpg",
+      "label": {
+        "es": "Techo de bambú",
+        "en": "Bamboo roof"
+      }
+    },
+    {
+      "src": "21.jpg",
+      "label": {
+        "es": "Estructura del techo",
+        "en": "Roof structure"
+      },
+      "tall": true
+    },
+    {
+      "src": "22.jpg",
+      "label": {
+        "es": "Frontón de la cabaña",
+        "en": "Cabin gable"
+      },
+      "tall": true
+    },
+    {
+      "src": "23.jpg",
+      "label": {
+        "es": "Cabaña entre palmeras",
+        "en": "Treehouse cabin"
+      },
+      "tall": true
+    },
+    {
+      "src": "24.jpg",
+      "label": {
+        "es": "Detalle del jardín",
+        "en": "Garden detail"
+      },
+      "tall": true
+    },
+    {
+      "src": "25.jpg",
+      "label": {
+        "es": "Ola desde el aire",
+        "en": "Wave from above"
+      }
+    },
+    {
+      "src": "26.jpg",
+      "label": {
+        "es": "Tarde en la alberca",
+        "en": "Pool afternoon"
+      }
+    },
+    {
+      "src": "27.jpg",
+      "label": {
+        "es": "Alberca infinita",
+        "en": "Infinity pool"
+      }
+    },
+    {
+      "src": "28.jpg",
+      "label": {
+        "es": "Bajo la palapa",
+        "en": "Under the palapa"
+      }
+    },
+    {
+      "src": "29.jpg",
+      "label": {
+        "es": "La barra al atardecer",
+        "en": "Bar at golden hour"
+      }
+    },
+    {
+      "src": "30.jpg",
+      "label": {
+        "es": "Siluetas al atardecer",
+        "en": "Sunset silhouettes"
+      }
+    },
+    {
+      "src": "31.jpg",
+      "label": {
+        "es": "Paseo por la playa",
+        "en": "Walk on the beach"
+      }
+    },
+    {
+      "src": "32.jpg",
+      "label": {
+        "es": "Atardecer en la playa",
+        "en": "Sunset walk"
+      }
+    },
+    {
+      "src": "33.jpg",
+      "label": {
+        "es": "Última luz",
+        "en": "Last light"
+      }
+    },
+    {
+      "src": "34.jpg",
+      "label": {
+        "es": "El equipo de cocina",
+        "en": "The kitchen team"
+      }
+    },
+    {
+      "src": "35.jpg",
+      "label": {
+        "es": "Banana roll",
+        "en": "Banana roll"
+      },
+      "tall": true
+    },
+    {
+      "src": "36.jpg",
+      "label": {
+        "es": "Brindis",
+        "en": "Cheers"
+      }
+    },
+    {
+      "src": "37.jpg",
+      "label": {
+        "es": "Fruta",
+        "en": "Fruit"
+      }
+    },
+    {
+      "src": "38.jpg",
+      "label": {
+        "es": "Cabaña nido",
+        "en": "Nest cabin"
+      }
+    },
+    {
+      "src": "39.jpg",
+      "label": {
+        "es": "Cabaña nido",
+        "en": "Nest cabin"
+      },
+      "tall": true
+    },
+    {
+      "src": "40.jpg",
+      "label": {
+        "es": "Habitación doble",
+        "en": "Twin room"
+      }
+    },
+    {
+      "src": "41.jpg",
+      "label": {
+        "es": "Cama con dosel",
+        "en": "Canopy bed"
+      }
+    },
+    {
+      "src": "42.jpg",
+      "label": {
+        "es": "Cama con vista al mar",
+        "en": "Bed with an ocean view"
+      }
+    },
+    {
+      "src": "43.jpg",
+      "label": {
+        "es": "Baño",
+        "en": "Bathroom"
+      },
+      "tall": true
+    },
+    {
+      "src": "44.jpg",
+      "label": {
+        "es": "Ventana",
+        "en": "Window"
+      }
+    },
+    {
+      "src": "45.jpg",
+      "label": {
+        "es": "Muro de barro",
+        "en": "Clay wall"
+      }
+    },
+    {
+      "src": "46.jpg",
+      "label": {
+        "es": "Biblioteca",
+        "en": "Library"
+      }
+    },
+    {
+      "src": "47.jpg",
+      "label": {
+        "es": "Lectura en la playa",
+        "en": "Reading on the beach"
+      }
+    },
+    {
+      "src": "48.jpg",
+      "label": {
+        "es": "Red frente al mar",
+        "en": "Net hammock"
+      }
+    },
+    {
+      "src": "49.jpg",
+      "label": {
+        "es": "Hamaca",
+        "en": "Hammock"
+      }
+    },
+    {
+      "src": "50.jpg",
+      "label": {
+        "es": "Hibisco",
+        "en": "Hibiscus"
+      }
+    }
+  ],
+  "downloads": {
+    "zips": [
+      {
+        "url": "https://github.com/manuelgaldamezfoto/entregas/releases/download/entrega-playa-viva/PLAYA_VIVA_FOTOS_1.zip",
+        "label": {
+          "es": "Fotos · parte 1 de 2",
+          "en": "Photos · part 1 of 2"
+        },
+        "size": "1.0 GB"
+      },
+      {
+        "url": "https://github.com/manuelgaldamezfoto/entregas/releases/download/entrega-playa-viva/PLAYA_VIVA_FOTOS_2.zip",
+        "label": {
+          "es": "Fotos · parte 2 de 2",
+          "en": "Photos · part 2 of 2"
+        },
+        "size": "990 MB"
+      },
+      {
+        "url": "https://github.com/manuelgaldamezfoto/entregas/releases/download/entrega-playa-viva/PLAYA_VIVA_VIDEOS.zip",
+        "label": {
+          "es": "Videos",
+          "en": "Videos"
+        },
+        "size": "670 MB"
+      }
+    ],
+    "fileTotal": 126,
+    "all": null,
+    "web": null
+  },
+  "usage": {
+    "es": [
+      [
+        "Guarda una copia",
+        "Descarga los ZIP y guarda una copia en tu equipo o en tu propio Drive."
+      ],
+      [
+        "Formatos",
+        "Fotos en JPG de alta resolución y videos en MOV, sin marca de agua, listos para web, redes e impresión."
+      ],
+      [
+        "Crédito",
+        "En redes, una mención a @manugaldamez_ se agradece mucho."
+      ]
+    ],
+    "en": [
+      [
+        "Keep a copy",
+        "Download the ZIP files and save a copy to your own computer or drive."
+      ],
+      [
+        "Formats",
+        "High-resolution JPG photos and MOV videos with no watermark, ready for web, social and print."
+      ],
+      [
+        "Credit",
+        "On social, a tag to @manugaldamez_ is always appreciated."
+      ]
+    ]
+  },
+  "email": "manuelgaldamezfoto@gmail.com",
+  "website": "https://www.instagram.com/manugaldamez_/",
+  "instagram": "@manugaldamez_",
+  "legal": false
+}

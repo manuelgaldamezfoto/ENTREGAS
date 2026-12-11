@@ -106,6 +106,12 @@ section.block{padding-block:var(--s5)}
 @media (max-width:560px){.photos.real{columns:2;column-gap:var(--s2)}.photos.real figure{margin-bottom:var(--s2)}}
 @media (max-width:900px){.photos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.deliv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s5)}
+.deliv li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:var(--s3);align-items:baseline;padding-block:var(--s3);border-bottom:1px solid var(--line)}
+.deliv .n{font-family:var(--f-display);font-variation-settings:"wdth" 75;font-weight:600;font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.deliv strong{display:block;font-weight:600}
+.deliv span.d{display:block;color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.deliv{grid-template-columns:1fr}}
 .dl-row{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4);padding:var(--s4);background:var(--surface);border-radius:6px}
 .dl-row p{margin:0;color:var(--muted);max-width:52ch}
 
@@ -187,6 +193,11 @@ button.btn{font-family:var(--f-body)}
   <section><div class="wrap note">
     <span class="mono" id="noteLabel" style="color:var(--muted)"></span>
     <div><p id="noteText"></p><p class="sign" id="noteSign"></p></div>
+  </div></section>
+
+  <section class="block" id="entregables" hidden><div class="wrap">
+    <div class="sec-head"><h2 id="eTitle"></h2><span class="mono count" id="eCount"></span></div>
+    <ul class="deliv" id="delivList"></ul>
   </div></section>
 
   <section class="block" id="videos"><div class="wrap">
@@ -457,16 +468,16 @@ const CONFIG = {
 
 const T = {
   es:{ demo:"Plantilla de entrega · ejemplo con Hotel Pomelo", top:"Entrega", shot:"Sesión", loc:"Lugar", vids:"Videos", pics:"Fotos", deliv:"Entregado",
-       noteLabel:"Nota", vTitle:"Videos", pTitle:"Fotos", sel:"selección", ofTotal:n=>`selección de ${n}`, view:"Ver", dl:"Descargar",
+       noteLabel:"Nota", eTitle:"Qué incluye", vTitle:"Videos", pTitle:"Fotos", sel:"selección", ofTotal:n=>`selección de ${n}`, view:"Ver", dl:"Descargar",
        dlText:u=>u?`La carpeta completa está en alta resolución y sin marca de agua. Estará disponible hasta el ${u}, así que guárdala en tu equipo.`:`La carpeta completa está en alta resolución y sin marca de agua. Descárgala y guarda una copia en tu equipo.`,
-       dlAll:"Descargar todo", dlWeb:"Versión web y redes", dlFolder:"Ver la carpeta en Drive", dlZipText:(n,v)=>`Un solo archivo ZIP con ${n?n+" fotos":"las fotos"}${v?` y ${v===1?"el video":"los "+v+" videos"}`:""} en alta resolución, sin marca de agua. Se descarga directo al hacer clic; guarda una copia en tu equipo.`, uTitle:"Uso del material", nTitle:"Si te gustó", usageLegal:"Los derechos de autor de las imágenes y videos son de Manu Galdámez. Con esta entrega tienes licencia para usarlos en los términos acordados en la cotización. Para otros usos (campañas pagadas, terceros, reventa), escríbeme antes.", fbPriv:"Al enviar, aceptas el <a href=\"/privacidad/\">aviso de privacidad</a>.", priv:"Aviso de privacidad",
+       dlAll:"Descargar todo", dlWeb:"Versión web y redes", dlFolder:"Ver la carpeta en Drive", dlZipsText:n=>`Todo en alta resolución y sin marca de agua${n?`, ${n} archivos en total`:""}, repartido en varios ZIP para que la descarga sea más ligera. Cada botón descarga directo al hacer clic; guarda una copia en tu equipo.`, dlZipText:(n,v)=>`Un solo archivo ZIP con ${n?n+" fotos":"las fotos"}${v?` y ${v===1?"el video":"los "+v+" videos"}`:""} en alta resolución, sin marca de agua. Se descarga directo al hacer clic; guarda una copia en tu equipo.`, uTitle:"Uso del material", nTitle:"Si te gustó", usageLegal:"Los derechos de autor de las imágenes y videos son de Manu Galdámez. Con esta entrega tienes licencia para usarlos en los términos acordados en la cotización. Para otros usos (campañas pagadas, terceros, reventa), escríbeme antes.", fbPriv:"Al enviar, aceptas el <a href=\"/privacidad/\">aviso de privacidad</a>.", priv:"Aviso de privacidad",
        fbLabel:"¿Qué tal fue trabajar juntos?", fbHint:"Opcional. Lo que quieras contarme: lo que funcionó y lo que mejorarías.", fbSend:"Enviar", fbSending:"Enviando…", fbOk:"Recibido. Gracias por tomarte el tiempo.", fbErr:"No se pudo enviar. Inténtalo de nuevo en un momento.", fbEmpty:"Escribe algo antes de enviar.",
        asks:[["La próxima temporada","Temporada alta, nuevas habitaciones o un menú nuevo: si quieres, te preparo una propuesta para refrescar el contenido."],["¿Conoces a alguien?","Si otro hotel o negocio de la zona necesita fotos o video, me encantará que le pases este enlace."]],
        copy:"Copiar email", copied:"Copiado", placeholder:"Tu foto aquí", heroPh:"Loop de 10–15 s", close:"Cerrar", noVideo:"Aquí se reproducirá el video de Drive" },
   en:{ demo:"Delivery template · Hotel Pomelo example", top:"Delivery", shot:"Shoot", loc:"Location", vids:"Videos", pics:"Photos", deliv:"Delivered",
-       noteLabel:"Note", vTitle:"Videos", pTitle:"Photos", sel:"selection", ofTotal:n=>`selection of ${n}`, view:"Watch", dl:"Download",
+       noteLabel:"Note", eTitle:"What’s included", vTitle:"Videos", pTitle:"Photos", sel:"selection", ofTotal:n=>`selection of ${n}`, view:"Watch", dl:"Download",
        dlText:u=>u?`The full folder is high resolution with no watermark. It will be available until ${u}, so please save it to your own drive.`:`The full folder is high resolution with no watermark. Please download it and keep a copy on your side.`,
-       dlAll:"Download everything", dlWeb:"Web & social version", dlFolder:"View the folder in Drive", dlZipText:(n,v)=>`One ZIP file with ${n?n+" photos":"the photos"}${v?` and ${v===1?"the video":"the "+v+" videos"}`:""} in full resolution, no watermark. It downloads straight away when you click; please keep a copy on your side.`, uTitle:"Using the material", nTitle:"If you liked it", usageLegal:"Copyright in the photos and videos remains with Manu Galdámez. This delivery gives you a license to use them on the terms agreed in the quote. For other uses (paid campaigns, third parties, resale), please check with me first.", fbPriv:"By sending, you accept the <a href=\"/privacidad/#en\">privacy notice</a>.", priv:"Privacy notice",
+       dlAll:"Download everything", dlWeb:"Web & social version", dlFolder:"View the folder in Drive", dlZipsText:n=>`Everything in full resolution with no watermark${n?`, ${n} files in total`:""}, split into a few ZIP files so each download is lighter. Each button downloads straight away; please keep a copy on your side.`, dlZipText:(n,v)=>`One ZIP file with ${n?n+" photos":"the photos"}${v?` and ${v===1?"the video":"the "+v+" videos"}`:""} in full resolution, no watermark. It downloads straight away when you click; please keep a copy on your side.`, uTitle:"Using the material", nTitle:"If you liked it", usageLegal:"Copyright in the photos and videos remains with Manu Galdámez. This delivery gives you a license to use them on the terms agreed in the quote. For other uses (paid campaigns, third parties, resale), please check with me first.", fbPriv:"By sending, you accept the <a href=\"/privacidad/#en\">privacy notice</a>.", priv:"Privacy notice",
        fbLabel:"How was it working together?", fbHint:"Optional. Anything you’d like to share: what worked and what could be better.", fbSend:"Send", fbSending:"Sending…", fbOk:"Got it. Thanks for taking the time.", fbErr:"Couldn’t send it. Please try again in a moment.", fbEmpty:"Write something before sending.",
        asks:[["Next season","High season, new rooms or a new menu: I can put together a proposal to refresh your content."],["Know someone?","If another hotel or business nearby needs photo or video, feel free to pass this link along."]],
        copy:"Copy email", copied:"Copied", placeholder:"Your photo here", heroPh:"10–15 s loop", close:"Close", noVideo:"The Drive video will play here" }
@@ -501,7 +512,7 @@ function grainCanvas(seed, label, animate){
 }
 function media(src, seed, label, isVideo, animate){
   if (!src) return grainCanvas(seed, label, animate);
-  if (isVideo){ const v=el("video",{src, muted:"", autoplay:"", loop:"", playsinline:""}); v.muted=true; return v; }
+  if (isVideo){ const v=el("video",{src, muted:"", autoplay:"", loop:"", playsinline:"", preload:"metadata", ...(animate ? {poster:animate} : {})}); v.muted=true; if (reduce) v.removeAttribute("autoplay"); return v; }
   return el("img",{src, alt:label, loading:"lazy"});
 }
 const pad = n => String(n).padStart(3,"0");
@@ -565,11 +576,15 @@ function render(){
   $("noteText").textContent = L(CONFIG.note);
   $("noteSign").textContent = "— Manu";
 
+  const dv = L(CONFIG.deliverables) || [];
+  $("entregables").hidden = !dv.length; $("eTitle").textContent = t.eTitle; $("eCount").textContent = "";
+  $("delivList").replaceChildren(...dv.map(([n,name,d]) => el("li",{},[el("span",{class:"n",text:n}), el("div",{},[el("strong",{text:name}), ...(d ? [el("span",{class:"d",text:d})] : [])])])));
+
   $("vTitle").textContent = t.vTitle; $("vCount").textContent = `${CONFIG.videos.length} ${t.vids.toLowerCase()}`;
   $("videoGrid").replaceChildren(...CONFIG.videos.map((v,i) => {
     const vertical = v.format === "9:16";
     return el("article",{class:"vcard"},[
-      el("div",{class:"film "+(vertical?"v916":"v169")},[el("div",{class:"pic"},[media(v.poster, i+2, v.format, false, false)])]),
+      el("div",{class:"film "+(vertical?"v916":"v169")},[el("div",{class:"pic"},[v.preview ? media(v.preview, i+2, L(v.title), true, v.poster || false) : media(v.poster, i+2, v.format, false, false)])]),
       el("h3",{text:L(v.title)}),
       el("div",{class:"info mono"},[el("span",{text:v.format}), ...(v.length ? [el("span",{text:v.length})] : []), el("span",{text:`${CONFIG.code} ${pad(i+1)}V`})]),
       el("div",{class:"btns"},[playBtn(v, t.view), ...(v.download || v.drive ? [dlBtn(v.download || directUrl(v.drive), t.dl, true)] : [])])
@@ -582,9 +597,10 @@ function render(){
     el("div",{class:"film"+(p.tall?" tall":"")},[el("div",{class:"pic"},[media(p.src, i, p.src ? L(p.label) : t.placeholder, false, false)])]),
     el("figcaption",{class:"mono", text:`${CONFIG.code} ${pad(i+1)} · ${L(p.label)}`})
   ])));
-  const D = CONFIG.downloads, zip = D.zip;
-  $("dlText").textContent = zip ? t.dlZipText(CONFIG.photoTotal, CONFIG.videos.length) : t.dlText(L(CONFIG.availableUntil));
-  $("dlBtns").replaceChildren(
+  const D = CONFIG.downloads, zip = D.zip, zips = D.zips || [];
+  $("dlText").textContent = zips.length ? t.dlZipsText(D.fileTotal) : zip ? t.dlZipText(CONFIG.photoTotal, CONFIG.videos.length) : t.dlText(L(CONFIG.availableUntil));
+  if (zips.length) $("dlBtns").replaceChildren(...zips.map((z,i) => dlBtn(z.url, L(z.label) + (z.size ? ` · ${z.size}` : ""), i > 0)), ...(D.all ? [linkBtn(D.all, t.dlFolder, true)] : []));
+  else $("dlBtns").replaceChildren(
     zip ? dlBtn(zip, t.dlAll + (D.zipSize ? ` · ${D.zipSize}` : ""), false) : linkBtn(D.all, t.dlAll, false),
     ...(zip && D.all ? [linkBtn(D.all, t.dlFolder, true)] : []),
     ...(D.web ? [linkBtn(D.web, t.dlWeb, true)] : []));
@@ -606,7 +622,8 @@ function render(){
   $("footL").textContent = `Manu Galdámez · ${CONFIG.instagram}`;
   $("footCopy").textContent = `© ${new Date().getFullYear()} Manu Galdámez`;
   $("footPriv").textContent = t.priv; $("footPriv").href = lang === "en" ? "/privacidad/#en" : "/privacidad/";
-  $("usageLegal").textContent = t.usageLegal;
+  $("usageLegal").textContent = CONFIG.legal === false ? "" : t.usageLegal; $("usageLegal").hidden = CONFIG.legal === false;
+  if (CONFIG.legal === false) { $("footCopy").hidden = true; $("footCopy").nextSibling.textContent = ""; }
   $("fbPriv").innerHTML = t.fbPriv;
   $("footR").textContent = `${CONFIG.client} · ${L(CONFIG.deliveredDate)}`;
 }

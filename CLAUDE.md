@@ -25,11 +25,18 @@ Sitio publicado por Netlify desde la rama `main`: https://entregas.manugaldamez.
 - En `config.json`: `downloads.zip` = `https://github.com/manuelgaldamezfoto/entregas/releases/download/entrega-<slug>/<NOMBRE>.zip`, `downloads.zipSize` = p. ej. `"ZIP 1.4 GB"`, y `downloads.all` = link de la carpeta (sale como botón secundario "Ver la carpeta en Drive").
 - Los botones "Descargar" de cada video bajan el archivo directo (drive.usercontent) sin pasar por Drive.
 - Si Manu cambia la carpeta, vuelve a hacer push de `_zips/<slug>.json` (con cualquier cambio) y se reemplaza el ZIP.
+- Si todo pasa de 1.9 GB, la Action lo parte sola: un ZIP por subcarpeta (`<NOMBRE>_FOTOS`, `<NOMBRE>_VIDEOS`…) y, si una sigue siendo grande, en partes (`_1`, `_2`). Entonces usa `downloads.zips: [{url, label {es,en}, size}]` y `downloads.fileTotal` en lugar de `zip`/`zipSize`; cada botón descarga directo.
+- Si no quieres que el cliente vea Drive, deja `downloads.all: null` (no sale el botón de la carpeta).
+
+## 2c. Previsualización de vídeos (si hay vídeos)
+- Crea `_previews/<slug>.json` → `{"slug": "<slug>", "folder": "<ID carpeta>", "seconds": 8}` y haz push.
+- La Action "Crear previsualizaciones de vídeo" baja cada vídeo y deja en `drive-cache/<slug>/_previews/` un loop `<id>.mp4` (720 px, sin audio), un fotograma `<id>.jpg` e `index.json` (formato y duración reales). Tarda 1–2 min.
+- Copia a `<slug>/v-*.mp4` y `v-*.jpg` y pon en cada video `preview` (el loop) y `poster` (el fotograma): la tarjeta se reproduce sola en silencio; "Ver" abre el vídeo completo.
 
 ## 3. Elegir
 - Haz hojas de contactos con `montage` (40 por hoja, 8 columnas) y míralas TODAS. Mapea posición → nombre con la lista ordenada.
 - Portada: horizontal, la más reconocible del lugar (aérea o plano general). Si hay un vídeo-loop corto en la carpeta, puede ir de portada.
-- Selección: 8–12 fotos variadas (espacios, detalle, gente, comida/bebida, surf si hay). Evita casi-duplicados y repetir la misma escena. Mezcla horizontales y verticales.
+- Selección: 8–12 fotos variadas (o las que pida Manu) (espacios, detalle, gente, comida/bebida, surf si hay). Evita casi-duplicados y repetir la misma escena. Mezcla horizontales y verticales.
 - Copia a `<slug>/portada.jpg` y `<slug>/01.jpg…` (máx. 1600 px, `convert -strip -quality 78 -interlace Plane`).
 
 ## 4. Configurar y construir
@@ -37,6 +44,7 @@ Sitio publicado por Netlify desde la rama `main`: https://entregas.manugaldamez.
   - Sin precios. Sin datos inventados: si no sabes una fecha o un dato, pregúntalo o déjalo fuera.
   - `photoTotal` = número de imágenes del manifest. `downloads.all` = link de la carpeta. `downloads.web` = link de una subcarpeta "web" si existe, si no `null`.
   - Vídeos del manifest → `videos: [{title, format: "16:9"|"9:16", length (opcional), drive: "https://drive.google.com/file/d/<ID>/view"}]`. El formato se deduce del nombre o se pregunta. Se reproducen dentro de la página.
+  - Opcional: `deliverables` {es,en: [["121", "Fotografías", "detalle"], …]} para la sección "Qué incluye" (usa las cifras reales del manifest).
   - Opcional: `poster` en cada video (una foto de la sesión como portada de la tarjeta), `asks` {es,en} para cambiar los dos bloques de "Si te gustó" cuando el cliente no es un hotel, y `location: null` si no sabes el lugar.
   - `website`: Instagram (la web de Manu está caída).
   - Español de México para clientes mexicanos (tú / ustedes, nunca vosotros). Inglés si el cliente es angloparlante (`lang: "en"`).
